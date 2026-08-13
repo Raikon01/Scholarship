@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Win Test 2026 — National Mega Scholarship Exam | ST Mary's Public School</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --bg-light: #f8fafc;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Navbar */
+  .navbar { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--primary); }
+  .logo-icon { width: 40px; height: 40px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.5rem; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-cta { background: var(--accent); color: var(--white); padding: 10px 24px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: background 0.2s; border: none; cursor: pointer; font-size: 0.95rem; }
+  .nav-cta:hover { background: var(--accent-hover); }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, var(--primary) 0%, #1e40af 50%, #2563eb 100%); color: var(--white); padding: 100px 0 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; background: rgba(255,255,255,0.03); border-radius: 50%; }
+  .hero::after { content: ''; position: absolute; bottom: -30%; left: -5%; width: 400px; height: 400px; background: rgba(255,255,255,0.02); border-radius: 50%; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 500; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.2); }
+  .hero h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 1.15rem; opacity: 0.9; margin-bottom: 32px; max-width: 500px; }
+  .hero-buttons { display: flex; gap: 16px; }
+  .btn-primary { background: var(--accent); color: var(--white); padding: 14px 32px; border-radius: 10px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; border: none; cursor: pointer; font-size: 1rem; }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(245,158,11,0.3); }
+  .btn-outline { background: transparent; color: var(--white); padding: 14px 32px; border-radius: 10px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.2s; cursor: pointer; font-size: 1rem; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+  .hero-visual { display: flex; justify-content: center; align-items: center; }
+  .hero-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); border-radius: 24px; padding: 40px; width: 100%; max-width: 420px; }
+  .hero-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .hero-card-icon { width: 48px; height: 48px; background: var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+  .hero-card h3 { font-size: 1.1rem; font-weight: 600; }
+  .hero-card p { font-size: 0.9rem; opacity: 0.8; margin: 0; }
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+  .countdown-item { background: rgba(0,0,0,0.2); border-radius: 12px; padding: 16px 8px; text-align: center; }
+  .countdown-item .num { font-size: 1.8rem; font-weight: 800; color: var(--accent); display: block; }
+  .countdown-item .label { font-size: 0.75rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Sections */
+  .section { padding: 80px 0; }
+  .section-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+  .section-header h2 { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin-bottom: 16px; }
+  .section-header p { color: var(--text-muted); font-size: 1.1rem; }
+  .section-alt { background: var(--white); }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-text h3 { font-size: 1.8rem; font-weight: 700; color: var(--primary); margin-bottom: 20px; }
+  .about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 1.05rem; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .about-feature { display: flex; align-items: flex-start; gap: 12px; }
+  .about-feature-icon { width: 40px; height: 40px; background: #dbeafe; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.2rem; flex-shrink: 0; }
+  .about-feature div h4 { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+  .about-feature div p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+  .about-img { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-radius: 24px; height: 400px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .about-img::before { content: '🏆'; font-size: 8rem; opacity: 0.15; position: absolute; }
+
+  /* Details Cards */
+  .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .detail-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: all 0.3s; }
+  .detail-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+  .detail-card-icon { width: 56px; height: 56px; background: #eff6ff; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; }
+  .detail-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; color: var(--primary); }
+  .detail-card p { color: var(--text-muted); font-size: 0.95rem; }
+  .detail-card .highlight { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+
+  /* Exam Pattern */
+  .pattern-table { background: var(--white); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .pattern-table table { width: 100%; border-collapse: collapse; }
+  .pattern-table th { background: var(--primary); color: var(--white); padding: 16px 24px; text-align: left; font-weight: 600; }
+  .pattern-table td { padding: 16px 24px; border-bottom: 1px solid var(--border); }
+  .pattern-table tr:last-child td { border-bottom: none; }
+  .pattern-table tr:nth-child(even) { background: #f8fafc; }
+  .pattern-table .marks { font-weight: 700; color: var(--accent); }
+  .pattern-total { background: #eff6ff; font-weight: 700; color: var(--primary); }
+
+  /* Prizes */
+  .prizes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .prize-card { background: var(--white); border-radius: var(--radius); padding: 28px; text-align: center; border: 2px solid var(--border); transition: all 0.3s; position: relative; overflow: hidden; }
+  .prize-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .prize-card.gold { border-color: #fbbf24; background: linear-gradient(180deg, #fffbeb 0%, var(--white) 100%); }
+  .prize-card.silver { border-color: #94a3b8; background: linear-gradient(180deg, #f8fafc 0%, var(--white) 100%); }
+  .prize-card.bronze { border-color: #b45309; background: linear-gradient(180deg, #fff7ed 0%, var(--white) 100%); }
+  .prize-card.participation { border-color: var(--primary); background: linear-gradient(180deg, #eff6ff 0%, var(--white) 100%); }
+  .prize-medal { font-size: 3rem; margin-bottom: 12px; }
+  .prize-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .prize-card .amount { font-size: 1.6rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+  .prize-card .prize-desc { font-size: 0.9rem; color: var(--text-muted); }
+  .prize-card .prize-tag { display: inline-block; background: var(--primary); color: var(--white); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-top: 12px; }
+
+  /* Instructions */
+  .instructions-list { max-width: 800px; margin: 0 auto; }
+  .instruction-item { display: flex; gap: 20px; margin-bottom: 24px; padding: 24px; background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); transition: all 0.2s; }
+  .instruction-item:hover { border-color: var(--primary); box-shadow: var(--shadow); }
+  .instruction-num { width: 40px; height: 40px; background: var(--primary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+  .instruction-item h4 { font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .instruction-item p { color: var(--text-muted); font-size: 0.95rem; margin: 0; }
+
+  /* FAQ */
+  .faq-list { max-width: 800px; margin: 0 auto; }
+  .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+  .faq-question { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; color: var(--primary); transition: background 0.2s; }
+  .faq-question:hover { background: #f8fafc; }
+  .faq-question::after { content: '+'; font-size: 1.5rem; color: var(--accent); font-weight: 300; }
+  .faq-item.active .faq-question::after { content: '−'; }
+  .faq-answer { padding: 0 24px; max-height: 0; overflow: hidden; transition: all 0.3s ease; color: var(--text-muted); }
+  .faq-item.active .faq-answer { padding: 0 24px 20px; max-height: 300px; }
+
+  /* CTA Banner */
+  .cta-banner { background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%); border-radius: 24px; padding: 60px; text-align: center; color: var(--white); position: relative; overflow: hidden; }
+  .cta-banner h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 16px; }
+  .cta-banner p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  /* Footer */
+  .footer { background: var(--text-dark); color: var(--white); padding: 60px 0 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .footer-brand p { color: #94a3b8; font-size: 0.95rem; line-height: 1.7; }
+  .footer-col h4 { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; color: #94a3b8; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom { border-top: 1px solid #334155; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; color: #64748b; font-size: 0.85rem; }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.2rem; }
+    .details-grid, .prizes-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .countdown { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  html { scroll-behavior: smooth; }
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <div class="logo">
+      <div class="logo-icon">🏆</div>
+      ST Mary's Public School
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#details">Details</a></li>
+      <li><a href="#pattern">Pattern</a></li>
+      <li><a href="#prizes">Prizes</a></li>
+      <li><a href="#instructions">Instructions</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#register" class="nav-cta">Register Now</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-badge">
+        <span>🎓</span> National Mega Scholarship Examination 2026
+      </div>
+      <h1>Win Test <span>2026</span></h1>
+      <p>A unique skill-wise examination for students from LKG to Class 12. Discover your strengths, identify your growth areas, and win scholarships up to <strong>₹5,000</strong> with gold medals &amp; merit certificates.</p>
+      <div class="hero-buttons">
+        <a href="#register" class="btn-primary">Register Now →</a>
+        <a href="#about" class="btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-icon">📅</div>
+          <div>
+            <h3>Examination Date</h3>
+            <p>22nd November 2026</p>
+          </div>
+        </div>
+        <p style="font-size:0.9rem; opacity:0.8; margin-bottom:8px;">Time remaining until the big day:</p>
+        <div class="countdown" id="countdown">
+          <div class="countdown-item"><span class="num" id="days">--</span><span class="label">Days</span></div>
+          <div class="countdown-item"><span class="num" id="hours">--</span><span class="label">Hours</span></div>
+          <div class="countdown-item"><span class="num" id="mins">--</span><span class="label">Minutes</span></div>
+          <div class="countdown-item"><span class="num" id="secs">--</span><span class="label">Seconds</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>About Win Test 2026</h3>
+        <p>The <strong>Win Test 2026 — National Mega Scholarship Examination</strong> is an initiative by <strong>ST Mary's Public School</strong> designed to go beyond conventional testing. Unlike standard exams that only provide a rank, Win Test evaluates students across five distinct skill areas and delivers a personalized Score Card.</p>
+        <p>This detailed analysis highlights each student's strong and weak areas, empowering students and parents to plan focused improvement strategies for academic excellence.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">📊</div>
+            <div><h4>Skill Analysis</h4><p>5-section evaluation</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🎯</div>
+            <div><h4>Personalized Card</h4><p>Individual score report</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🏅</div>
+            <div><h4>State Ranks</h4><p>Compete statewide</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">💰</div>
+            <div><h4>Cash Prizes</h4><p>Up to ₹5,000 reward</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img">
+        <div style="text-align:center; z-index:1;">
+          <div style="font-size:5rem; margin-bottom:16px;">🎓</div>
+          <h3 style="color:var(--primary); font-size:1.5rem; font-weight:700;">Discover Your Potential</h3>
+          <p style="color:var(--text-muted);">LKG to Class 12</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Details -->
+<section class="section section-alt" id="details">
+  <div class="container">
+    <div class="section-header">
+      <h2>Examination Details</h2>
+      <p>Everything you need to know about registration, eligibility, and the examination process.</p>
+    </div>
+    <div class="details-grid">
+      <div class="detail-card">
+        <div class="detail-card-icon">👨‍🎓</div>
+        <h3>Eligibility</h3>
+        <p>Students studying in <span class="highlight">LKG to Class 12</span> are eligible to participate through their respective schools.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon">📝</div>
+        <h3>Registration</h3>
+        <p>Register through your school administration before <span class="highlight">11th October 2026</span>.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon">💳</div>
+        <h3>Registration Fee</h3>
+        <p><span class="highlight">₹200/-</span> per student, per class. Submit along with the registration form.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon">📍</div>
+        <h3>Exam Venue</h3>
+        <p>The examination will be conducted at the <span class="highlight">student's own school</span> premises.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon">📅</div>
+        <h3>Exam Date</h3>
+        <p><span class="highlight">22nd November 2026</span> — mark your calendars for the big day!</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon">📋</div>
+        <h3>Total Marks</h3>
+        <p><span class="highlight">100 Marks</span> — Five sections of 20 marks each for comprehensive evaluation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Exam Pattern -->
+<section class="section" id="pattern">
+  <div class="container">
+    <div class="section-header">
+      <h2>Exam Pattern</h2>
+      <p>The test is divided into five skill sections, each carrying equal weightage for a balanced assessment.</p>
+    </div>
+    <div class="pattern-table">
+      <table>
+        <thead>
+          <tr><th>Section</th><th style="text-align:right;">Marks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>English</td><td class="marks" style="text-align:right;">20</td></tr>
+          <tr><td>Science</td><td class="marks" style="text-align:right;">20</td></tr>
+          <tr><td>Maths</td><td class="marks" style="text-align:right;">20</td></tr>
+          <tr><td>General Knowledge</td><td class="marks" style="text-align:right;">20</td></tr>
+          <tr><td>Mental Ability</td><td class="marks" style="text-align:right;">20</td></tr>
+          <tr class="pattern-total"><td>Total</td><td style="text-align:right;">100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="text-align:center; margin-top:24px; color:var(--text-muted);">
+      <p>📌 <strong>Result:</strong> Individual skill-wise Score Card indicating strong and weak areas, along with overall state rank.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Prizes -->
+<section class="section section-alt" id="prizes">
+  <div class="container">
+    <div class="section-header">
+      <h2>Prizes &amp; Awards</h2>
+      <p>Exceptional performance deserves exceptional recognition. Here's what awaits the achievers.</p>
+    </div>
+    <div class="prizes-grid">
+      <div class="prize-card gold">
+        <div class="prize-medal">🥇</div>
+        <h4>State 1st Rank</h4>
+        <div class="amount">₹5,000</div>
+        <p class="prize-desc">Gold Medal + Merit Certificate</p>
+        <span class="prize-tag">Top Performer</span>
+      </div>
+      <div class="prize-card gold">
+        <div class="prize-medal">🥈</div>
+        <h4>State 2nd Rank</h4>
+        <div class="amount">₹4,000</div>
+        <p class="prize-desc">Gold Medal + Certificate</p>
+        <span class="prize-tag">Elite</span>
+      </div>
+      <div class="prize-card gold">
+        <div class="prize-medal">🥉</div>
+        <h4>State 3rd Rank</h4>
+        <div class="amount">₹3,000</div>
+        <p class="prize-desc">Gold Medal + Certificate</p>
+        <span class="prize-tag">Elite</span>
+      </div>
+      <div class="prize-card gold">
+        <div class="prize-medal">⭐</div>
+        <h4>Above 90%</h4>
+        <div class="amount">₹200</div>
+        <p class="prize-desc">Gold Medal + Certificate</p>
+        <span class="prize-tag">Distinction</span>
+      </div>
+      <div class="prize-card silver">
+        <div class="prize-medal">🥈</div>
+        <h4>80% – 89%</h4>
+        <div class="amount">Silver Medal</div>
+        <p class="prize-desc">+ Certificate of Achievement</p>
+        <span class="prize-tag">First Class</span>
+      </div>
+      <div class="prize-card bronze">
+        <div class="prize-medal">🥉</div>
+        <h4>70% – 79%</h4>
+        <div class="amount">Bronze Medal</div>
+        <p class="prize-desc">+ Certificate of Achievement</p>
+        <span class="prize-tag">Second Class</span>
+      </div>
+      <div class="prize-card participation" style="grid-column: span 2;">
+        <div class="prize-medal">🎖️</div>
+        <h4>All Participants</h4>
+        <div class="amount">Participation Certificate</div>
+        <p class="prize-desc">+ Individual Personal Score Card showing detailed skill-wise analysis</p>
+        <span class="prize-tag">Everyone Wins</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Instructions -->
+<section class="section" id="instructions">
+  <div class="container">
+    <div class="section-header">
+      <h2>Important Instructions</h2>
+      <p>Please read the following guidelines carefully before registering for Win Test 2026.</p>
+    </div>
+    <div class="instructions-list">
+      <div class="instruction-item">
+        <div class="instruction-num">1</div>
+        <div>
+          <h4>School Registration</h4>
+          <p>Interested students should register with the school administration before the last date of 11th October 2026.</p>
+        </div>
+      </div>
+      <div class="instruction-item">
+        <div class="instruction-num">2</div>
+        <div>
+          <h4>Fee Submission</h4>
+          <p>Registration fee of ₹200/- per student must be submitted along with the registration form to complete enrollment.</p>
+        </div>
+      </div>
+      <div class="instruction-item">
+        <div class="instruction-num">3</div>
+        <div>
+          <h4>Exam Venue</h4>
+          <p>The examination will be conducted at the student's own school premises for convenience and familiarity.</p>
+        </div>
+      </div>
+      <div class="instruction-item">
+        <div class="instruction-num">4</div>
+        <div>
+          <h4>Score Card</h4>
+          <p>Each student will receive a detailed Score Card showing marks and performance level in all five sections.</p>
+        </div>
+      </div>
+      <div class="instruction-item">
+        <div class="instruction-num">5</div>
+        <div>
+          <h4>Awards Distribution</h4>
+          <p>Medals and cash prizes will be awarded as per the criteria listed above. All participants receive certificates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+      <p>Got questions? We've got answers. Browse through our most common queries below.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">Who can participate in Win Test 2026?</div>
+        <div class="faq-answer">Any student studying in LKG to Class 12 is eligible to participate. Registration must be done through the respective school.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What is the registration fee?</div>
+        <div class="faq-answer">The registration fee is ₹200/- per student, per class. This fee must be submitted along with the registration form to the school administration.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">When is the last date to register?</div>
+        <div class="faq-answer">The last date to register for Win Test 2026 is 11th October 2026. No registrations will be accepted after this date.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Where will the exam be conducted?</div>
+        <div class="faq-answer">The examination will be conducted at the student's own school premises, ensuring a comfortable and familiar environment.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What does the Score Card contain?</div>
+        <div class="faq-answer">The Score Card provides a detailed breakdown of performance across all five sections (English, Science, Maths, General Knowledge, and Mental Ability), highlighting strong and weak areas along with the overall state rank.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Do all participants receive something?</div>
+        <div class="faq-answer">Yes! Every participant receives a Participation Certificate and an Individual Personal Score Card, regardless of their score.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" id="register">
+  <div class="container">
+    <div class="cta-banner">
+      <h2>Ready to Discover Your Strengths?</h2>
+      <p>Register for Win Test 2026 today through your school and take the first step towards academic excellence with personalized skill assessment.</p>
+      <a href="#" class="btn-primary" style="font-size:1.1rem; padding:16px 40px;">Register Through Your School →</a>
+      <p style="margin-top:20px; font-size:0.9rem; opacity:0.7;">Last Date: 11th October 2026 | Exam Date: 22nd November 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🏆 ST Mary's Public School</h3>
+        <p>Organizing the Win Test 2026 — National Mega Scholarship Examination. Empowering students from LKG to Class 12 with skill-wise assessment and scholarship opportunities.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#details">Details</a></li>
+          <li><a href="#pattern">Exam Pattern</a></li>
+          <li><a href="#prizes">Prizes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#instructions">Instructions</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#register">Register</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">ST Mary's Public School</a></li>
+          <li><a href="#">[School Address]</a></li>
+          <li><a href="#">[Phone Number]</a></li>
+          <li><a href="#">[Email Address]</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ST Mary's Public School. All rights reserved.</span>
+      <span>Win Test 2026 — National Mega Scholarship Examination</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Countdown Timer
+  function updateCountdown() {
+    const examDate = new Date('2026-11-22T09:00:00');
+    const now = new Date();
+    const diff = examDate - now;
+    if (diff > 0) {
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('secs').textContent = String(secs).padStart(2, '0');
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    });
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
